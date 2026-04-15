@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Erreur Système - Récupération F1</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@400;700;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html { 
+            width: 100%; 
+            height: 100%; 
+            background: #0a0a0a; 
+            color: #fff; 
+            font-family: 'Orbitron', sans-serif; 
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* ========== ÉCRAN FAKE (ERREUR SYSTÈME) ========== */
+        #fake-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .warning-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #ff0000;
+            animation: blink 1s infinite;
+        }
+
+        .fake-title {
+            font-size: 45px;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .fake-sub {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .btn-repair {
+            background: transparent;
+            border: 2px solid #ff0000;
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: 900;
+            border-radius: 5px;
+            color: #ff0000;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3) inset, 0 0 20px rgba(255, 0, 0, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-repair:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ========== ÉCRAN TROLL (MODE SINGE) ========== */
+        #troll-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        /* Le fond qui clignote violemment (Attention les yeux) */
+        body.monkey-mode {
+            animation: strobeLight 0.2s infinite;
+        }
+
+        @keyframes strobeLight {
+            0% { background: #ff0000; }
+            25% { background: #00ff00; }
+            50% { background: #0000ff; }
+            75% { background: #ffff00; }
+            100% { background: #ff00ff; }
+        }
+
+        /* Le singe qui part en vrille */
+        .monkey-img {
+            max-width: 500px;
+            width: 80%;
+            animation: chaoticMonkey 1s infinite linear;
+            filter: drop-shadow(0 0 30px rgba(0,0,0,0.8));
+        }
+
+        @keyframes chaoticMonkey {
+            0% { transform: scale(1) rotate(0deg) translate(0px, 0px); }
+            25% { transform: scale(1.5) rotate(90deg) translate(50px, -50px); }
+            50% { transform: scale(0.8) rotate(180deg) translate(-50px, 50px); }
+            75% { transform: scale(1.8) rotate(270deg) translate(-50px, -50px); }
+            100% { transform: scale(1) rotate(360deg) translate(0px, 0px); }
+        }
+
+        .troll-text {
+            font-family: 'Anton', sans-serif;
+            font-size: 80px;
+            color: #fff;
+            text-transform: uppercase;
+            margin-top: 30px;
+            text-align: center;
+            -webkit-text-stroke: 3px #000;
+            animation: flashText 0.3s infinite alternate;
+        }
+
+        @keyframes flashText {
+            0% { transform: scale(1); color: #fff; }
+            100% { transform: scale(1.2); color: #000; -webkit-text-stroke: 3px #fff;}
+        }
+
+        @media (max-width: 768px) {
+            .troll-text { font-size: 50px; }
+            .monkey-img { max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="fake-screen">
+        <div class="warning-icon">⚠️</div>
+        <h1 class="fake-title">ERREUR CRITIQUE SYSTÈME</h1>
+        <p class="fake-sub">Le fichier "REVELATION_2000_SUBS.mp4" a été corrompu lors du téléchargement.<br>Veuillez lancer l'outil de réparation d'urgence.</p>
+        
+        <button class="btn-repair" id="btn-start">RÉPARER LE FICHIER</button>
+    </div>
+
+    <div id="troll-screen">
+        <img src="singe.png" alt="Singe" class="monkey-img">
+        <div class="troll-text">CHEH ! 🐒</div>
+    </div>
+
+    <audio id="audio-zizi" src="zizi.mp3" loop></audio>
+
+    <script>
+        const btnStart = document.getElementById('btn-start');
+        const fakeScreen = document.getElementById('fake-screen');
+        const trollScreen = document.getElementById('troll-screen');
+        const audioZizi = document.getElementById('audio-zizi');
+
+        btnStart.addEventListener('click', () => {
+            // Disparition instantanée de l'écran fake
+            fakeScreen.style.display = 'none';
+            
+            // Activation du mode stroboscope
+            document.body.classList.add('monkey-mode');
+            
+            // Apparition du singe
+            trollScreen.style.display = 'flex';
+            
+            // Lancement du son au volume MAX (Le troll ultime)
+            audioZizi.volume = 1.0;
+            audioZizi.play().catch(e => console.log("Erreur de lecture audio :", e));
+        });
+    </script>
+
+</body>
+</html>
