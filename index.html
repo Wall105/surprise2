@@ -29,13 +29,14 @@
             align-items: center;
             text-align: center;
             padding: 20px;
+            z-index: 10;
         }
 
         .warning-icon {
             font-size: 80px;
             margin-bottom: 20px;
             color: #ff0000;
-            animation: blink 1s infinite;
+            animation: blink 1.5s ease-in-out infinite;
         }
 
         .fake-title {
@@ -82,7 +83,7 @@
             50% { opacity: 0.3; }
         }
 
-        /* ========== ÉCRAN TROLL (MODE SINGE) ========== */
+        /* ========== ÉCRAN TROLL (MODE SINGE RGB) ========== */
         #troll-screen {
             display: none;
             width: 100%;
@@ -96,24 +97,24 @@
             z-index: 100;
         }
 
-        /* Le fond qui clignote violemment (Attention les yeux) */
+        /* Dégradé RGB fluide qui tourne vite au lieu de flasher */
         body.monkey-mode {
-            animation: strobeLight 0.2s infinite;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400% 400%;
+            animation: partyGradient 2s linear infinite;
         }
 
-        @keyframes strobeLight {
-            0% { background: #ff0000; }
-            25% { background: #00ff00; }
-            50% { background: #0000ff; }
-            75% { background: #ffff00; }
-            100% { background: #ff00ff; }
+        @keyframes partyGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        /* Le singe qui part en vrille */
+        /* Le singe (Ralenti de 1s à 3s pour éviter le mal de crâne) */
         .monkey-img {
             max-width: 500px;
             width: 80%;
-            animation: chaoticMonkey 1s infinite linear;
+            animation: chaoticMonkey 3s infinite linear;
             filter: drop-shadow(0 0 30px rgba(0,0,0,0.8));
         }
 
@@ -125,6 +126,7 @@
             100% { transform: scale(1) rotate(360deg) translate(0px, 0px); }
         }
 
+        /* Animation adoucie pour le texte */
         .troll-text {
             font-family: 'Anton', sans-serif;
             font-size: 80px;
@@ -133,12 +135,13 @@
             margin-top: 30px;
             text-align: center;
             -webkit-text-stroke: 3px #000;
-            animation: flashText 0.3s infinite alternate;
+            animation: bounceText 0.5s infinite alternate ease-in-out;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.5);
         }
 
-        @keyframes flashText {
-            0% { transform: scale(1); color: #fff; }
-            100% { transform: scale(1.2); color: #000; -webkit-text-stroke: 3px #fff;}
+        @keyframes bounceText {
+            0% { transform: scale(1) translateY(0); color: #fff; }
+            100% { transform: scale(1.2) translateY(-20px); color: #ffeb3b; }
         }
 
         @media (max-width: 768px) {
@@ -159,7 +162,7 @@
 
     <div id="troll-screen">
         <img src="singe.png" alt="Singe" class="monkey-img">
-        <div class="troll-text">CHEH ! 🐒</div>
+        <div class="troll-text">ALLEZ ON DANSE ! 🐒</div>
     </div>
 
     <audio id="audio-zizi" src="zizi.mp3" loop></audio>
@@ -174,7 +177,7 @@
             // Disparition instantanée de l'écran fake
             fakeScreen.style.display = 'none';
             
-            // Activation du mode stroboscope
+            // Activation du mode RGB Party
             document.body.classList.add('monkey-mode');
             
             // Apparition du singe
